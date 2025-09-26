@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi" th:fragment="content(title, body)">
+<head>
+  <meta charset="UTF-8">
+  <title th:replace="${title} ?: ~{}">MiniMart Admin</title>
+  <link th:href="@{/css/site.css}" rel="stylesheet"/>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9fafc;
+      color: #333;
+    }
+
+    /* HEADER */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: linear-gradient(90deg, #4e73df, #1cc88a);
+      color: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .owner-name {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .owner-meta {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .nav a {
+      margin-left: 16px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav a:hover {
+      color: #ffd700;
+    }
+
+    /* MAIN */
+    .container {
+      padding: 20px;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: #2e2e2e;
+      color: #ddd;
+      padding: 15px 24px;
+      text-align: center;
+    }
+
+    .site-footer a {
+      color: #1cc88a;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .copy {
+      margin-top: 5px;
+      font-size: 13px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER: Thông tin cá nhân -->
+<header class="topbar">
+  <div class="owner">
+    <div class="owner-name" th:text="${owner.name}">Họ tên</div>
+    <div class="owner-meta">
+      <span>MSSV: <b th:text="${owner.studentId}">00000000</b></span>
+      <span> | Lớp: <b th:text="${owner.clazz}">Lớp</b></span>
+    </div>
+  </div>
+  <nav class="nav">
+    <a th:href="@{/admin/categories}">Categories</a>
+    <a th:href="@{/admin/products}">Products</a>
+   <a th:href="@{/swagger-ui/index.html}">Swagger UI</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div th:insert="${body}"></div>
+</main>
+
+<!-- FOOTER: Liên hệ -->
+<footer class="site-footer">
+  <div>
+    <span>Email: <a th:href="'mailto:' + ${owner.email}" th:text="${owner.email}">email</a></span>
+  </div>
+  <div class="copy">
+    © <span th:text="${#dates.format(#dates.createNow(),'yyyy')}"></span> 
+    <span th:text="${owner.name}">Your Name</span>
+  </div>
+</footer>
+
+</body>
+</html>
